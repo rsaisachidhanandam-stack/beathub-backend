@@ -1,0 +1,7 @@
+1. Why reference Songs in Playlist instead of embedding?
+I referenced Songs in the Playlist using ObjectId instead of embedding full song documents so that each Song lives in one place in the database and can be reused across many playlists. If a song’s details change (for example, the title, duration, or artist), I only update the Song document once and every playlist that references it automatically sees the new data, instead of having to update many embedded copies. This keeps the data consistent, avoids duplication, and makes queries like “find all playlists that contain this song” easier, because they all point to the same Song id.
+​
+
+2. Why reference Artist in the Song model?
+I referenced the Artist in the Song model so that each song knows which artist it belongs to without duplicating artist information inside every Song document. This allows efficient queries such as “get all songs by a given artist” by filtering on the artist ObjectId, and I can still populate artist details when needed using Mongoose’s populate instead of storing the same name and metadata repeatedly. It also makes it simple to update artist data (like the name or bio) once in the Artist document, and all related songs remain accurate because they just reference that single Artist record.
+​
